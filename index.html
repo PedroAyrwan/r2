@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>R2 Gestão Pública - Excelência na Administração Municipal</title>
+    <link rel="icon" type="image/png" href="logoR2.png">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#004aad", 
+                        "background-dark": "#0f172a", 
+                        "surface-dark": "#1e293b",
+                        "surface-darker": "#020617",
+                        "text-light": "#f1f5f9",
+                        "text-muted": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark text-text-light overflow-x-hidden">
+
+<nav class="sticky top-0 z-50 bg-[#020617]/95 backdrop-blur-md border-b border-gray-800">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-3">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <header class="flex items-center justify-between whitespace-nowrap">
+                    <div class="flex items-center gap-4 text-white">
+                        <img src="logoR2.png" alt="Logo R2 Gestão Pública" class="nav-logo h-10 w-auto">
+                        <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">R2 Gestão Pública</h2>
+                    </div>
+                    <div class="flex flex-1 justify-end gap-8">
+                        <div class="hidden md:flex items-center gap-9">
+                            <a class="text-gray-300 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#about">Quem Somos</a>
+                            <a class="text-gray-300 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#services">Atuação</a>
+                            <a class="text-gray-300 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#clients">Clientes</a>
+                            <a class="text-gray-300 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#team">Equipe</a>
+                            </div>
+                        <a href="#contact" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] no-underline">
+                            <span class="truncate">Fale Conosco</span>
+                        </a>
+                    </div>
+                </header>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="relative bg-background-dark">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="@container">
+                    <div class="py-4">
+                        <div class="hero-section flex min-h-[560px] flex-col gap-6 rounded-xl items-start justify-end px-4 pb-10 md:px-10 bg-[url('fundo.jpeg')] bg-cover bg-center relative overflow-hidden group shadow-2xl">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                            
+                            <div class="relative z-10 flex flex-col gap-2 text-left max-w-[800px]">
+                                <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-5xl lg:text-6xl drop-shadow-lg">
+                                    <strong>Excelência</strong> e <strong>Inovação</strong> na Gestão Pública
+                                </h1>
+                                <h2 class="text-gray-200 text-sm font-normal leading-normal md:text-lg md:leading-relaxed drop-shadow-md">
+                                    Especializada em aprimorar a administração pública com práticas <strong>modernas</strong>, <strong>eficientes</strong> e alinhadas à realidade do seu município.
+                                </h2>
+                            </div>
+                            <div class="relative z-10 flex gap-4">
+                                <a href="#services" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 transition-colors text-white text-base font-bold leading-normal tracking-[0.015em] no-underline shadow-lg">
+                                    <span class="truncate">Nossos Serviços</span>
+                                </a>
+                                <a href="#about" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-colors text-white text-base font-bold leading-normal tracking-[0.015em] border border-white/20 no-underline shadow-lg">
+                                    <span class="truncate">Saiba Mais</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="relative bg-background-dark py-12 md:py-20" id="about">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="flex flex-col gap-4 mb-10 max-w-[800px]">
+                    <h2 class="text-primary text-sm font-bold uppercase tracking-wider">Quem Somos</h2>
+                    <h1 class="text-white tracking-light text-[32px] font-bold leading-tight md:text-4xl">
+                        Transformando a Gestão Municipal
+                    </h1>
+                    <p class="text-gray-400 text-base md:text-lg font-normal leading-relaxed">
+                        A <strong>R2 Gestão Pública</strong> é referência em consultoria para <strong>Prefeituras</strong> e <strong>Câmaras Municipais</strong>. Atuamos como parceiros estratégicos de gestores, oferecendo metodologias que integram <strong>eficiência</strong>, <strong>transparência</strong> e <strong>produtividade</strong> para entregar resultados concretos à sociedade.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex flex-1 gap-4 rounded-xl border border-gray-800 bg-surface-dark p-6 flex-col hover:bg-gray-800 transition-colors duration-300">
+                        <div class="text-primary w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[28px]">search</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h2 class="text-white text-xl font-bold leading-tight">Diagnóstico Aprofundado</h2>
+                            <p class="text-gray-400 text-sm font-normal leading-normal">Análise minuciosa para identificar <strong>oportunidades exclusivas</strong> de crescimento para o seu município.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 gap-4 rounded-xl border border-gray-800 bg-surface-dark p-6 flex-col hover:bg-gray-800 transition-colors duration-300">
+                        <div class="text-primary w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[28px]">groups</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h2 class="text-white text-xl font-bold leading-tight">Engajamento Efetivo</h2>
+                            <p class="text-gray-400 text-sm font-normal leading-normal">Participação ativa da sociedade, promovendo o sentimento de <strong>pertencimento</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 gap-4 rounded-xl border border-gray-800 bg-surface-dark p-6 flex-col hover:bg-gray-800 transition-colors duration-300">
+                        <div class="text-primary w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[28px]">monitoring</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h2 class="text-white text-xl font-bold leading-tight">Resultados Mensuráveis</h2>
+                            <p class="text-gray-400 text-sm font-normal leading-normal">Indicadores objetivos que permitem <strong>monitorar e comunicar</strong> cada conquista à população.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="relative bg-surface-darker py-12 md:py-20" id="services">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="flex flex-col items-center text-center gap-4 mb-12">
+                    <h2 class="text-primary text-sm font-bold uppercase tracking-wider">Áreas de Atuação</h2>
+                    <h2 class="text-white text-[32px] md:text-4xl font-bold leading-tight tracking-[-0.015em]">
+                        Soluções Completas para o Setor Público
+                    </h2>
+                    <p class="text-gray-400 max-w-[600px]">
+                        Consultoria e Assessoria <strong>técnica e estratégica</strong> para fortalecer a administração pública.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-surface-dark rounded-xl p-8 shadow-lg shadow-black/20 hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-primary/40">
+                        <div class="w-14 h-14 bg-primary text-white rounded-lg flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-3xl">map</span>
+                        </div>
+                        <h3 class="text-white text-xl font-bold mb-3">Planejamento Estratégico</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Construção de uma <strong>visão de futuro sólida</strong> e inovadora para o município, alinhada às necessidades da população.
+                        </p>
+                    </div>
+                    <div class="bg-surface-dark rounded-xl p-8 shadow-lg shadow-black/20 hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-primary/40">
+                        <div class="w-14 h-14 bg-primary text-white rounded-lg flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-3xl">verified</span>
+                        </div>
+                        <h3 class="text-white text-xl font-bold mb-3">Controle Interno</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Implantação e aprimoramento para assegurar <strong>transparência</strong>, <strong>eficiência</strong> e <strong>legalidade</strong> nos atos administrativos.
+                        </p>
+                    </div>
+                    <div class="bg-surface-dark rounded-xl p-8 shadow-lg shadow-black/20 hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-primary/40">
+                        <div class="w-14 h-14 bg-primary text-white rounded-lg flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-3xl">badge</span>
+                        </div>
+                        <h3 class="text-white text-xl font-bold mb-3">eSocial e SST</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Suporte integral na gestão de folha e <strong>Saúde e Segurança do Trabalho</strong>, evitando multas e garantindo conformidade.
+                        </p>
+                    </div>
+                    <div class="bg-surface-dark rounded-xl p-8 shadow-lg shadow-black/20 hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-primary/40">
+                        <div class="w-14 h-14 bg-primary text-white rounded-lg flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-3xl">paid</span>
+                        </div>
+                        <h3 class="text-white text-xl font-bold mb-3">Captação de Recursos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Consultoria em convênios (<strong>Transferegov</strong>), desde a identificação de oportunidades até a prestação de contas.
+                        </p>
+                    </div>
+                    <div class="bg-surface-dark rounded-xl p-8 shadow-lg shadow-black/20 hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-primary/40">
+                        <div class="w-14 h-14 bg-primary text-white rounded-lg flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-3xl">inventory_2</span>
+                        </div>
+                        <h3 class="text-white text-xl font-bold mb-3">Gestão Patrimonial</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Levantamento, registro, avaliação e controle de bens móveis e imóveis conforme as <strong>normas contábeis</strong> vigentes.
+                        </p>
+                    </div>
+                    <div class="bg-surface-dark rounded-xl p-8 shadow-lg shadow-black/20 hover:-translate-y-1 transition-all duration-300 border border-gray-800 hover:border-primary/40">
+                        <div class="w-14 h-14 bg-primary text-white rounded-lg flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-3xl">school</span>
+                        </div>
+                        <h3 class="text-white text-xl font-bold mb-3">Capacitação e Treinamento</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Programas personalizados para <strong>servidores</strong> em temas como licitações, controle interno e gestão pública.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="relative bg-background-dark py-12 md:py-20" id="clients">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="flex flex-col items-center text-center gap-4 mb-10">
+                    <h2 class="text-primary text-sm font-bold uppercase tracking-wider">Parcerias de Sucesso</h2>
+                    <h2 class="text-white text-[32px] md:text-4xl font-bold leading-tight tracking-[-0.015em]">
+                        Quem Confia na R2
+                    </h2>
+                    <p class="text-gray-400 max-w-[600px]">
+                        Temos orgulho de contribuir para o desenvolvimento destes municípios e instituições.
+                    </p>
+                </div>
+                <div class="w-full bg-white rounded-xl p-4 md:p-8 overflow-hidden shadow-lg border border-gray-700">
+                    <img src="clientes.png" alt="Nossos Clientes - Prefeituras e Câmaras Municipais" class="w-full h-auto object-contain hover:scale-[1.01] transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="relative bg-background-dark py-12 md:py-20" id="team">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="flex flex-col gap-2 mb-10">
+                    <h2 class="text-primary text-sm font-bold uppercase tracking-wider">Liderança</h2>
+                    <h2 class="text-white text-[32px] font-bold leading-tight">Nosso CEO</h2>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8 items-center bg-surface-dark p-8 rounded-xl border border-gray-800">
+                    
+                    <div class="w-48 h-48 shrink-0 relative shadow-xl circle-mask-fix">
+                        <img src="CEO.jpeg" alt="Randerson Rodrigues - CEO">
+                    </div>
+                    
+                    <div class="flex flex-col gap-4 text-left">
+                        <div>
+                            <h3 class="text-white text-2xl font-bold">Randerson Rodrigues</h3>
+                            <p class="text-primary text-md font-medium">Fundador e CEO</p>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Graduado em <strong>Gestão Pública</strong> e especialista em <strong>Planejamento Estratégico</strong>, possui <strong>14 anos</strong> de sólida experiência. Atuou como Secretário de Administração, Finanças e Controle Interno em diversos municípios sergipanos. Lidera a R2 promovendo <strong>eficiência</strong> e <strong>inovação</strong>.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <p class="text-gray-400 max-w-3xl mx-auto">
+                        A R2 conta ainda com uma <strong>equipe técnica multidisciplinar</strong> composta por especialistas em contabilidade pública, direito, engenharia e recursos humanos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="relative bg-background-dark py-12 md:py-20" id="contact">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+                    <div class="flex flex-col gap-6">
+                        <div class="flex flex-col gap-2">
+                            <h2 class="text-primary text-sm font-bold uppercase tracking-wider">Fale Conosco</h2>
+                            <h2 class="text-white text-[32px] font-bold leading-tight">Vamos Transformar sua Gestão?</h2>
+                            <p class="text-gray-400">Entre em contato para agendar uma consultoria ou tirar dúvidas.</p>
+                        </div>
+                        
+                        <form id="formContato" class="flex flex-col gap-4">
+                            <input type="hidden" name="_subject" value="Novo contato pelo Site R2">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_captcha" value="false">
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-gray-300 text-sm font-medium">Nome</label>
+                                    <input type="text" name="nome" required class="h-12 w-full rounded-lg border border-gray-700 bg-surface-dark px-4 text-white placeholder:text-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Seu nome"/>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-gray-300 text-sm font-medium">E-mail</label>
+                                    <input type="email" name="email" required class="h-12 w-full rounded-lg border border-gray-700 bg-surface-dark px-4 text-white placeholder:text-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="seu@email.com"/>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="text-gray-300 text-sm font-medium">Assunto</label>
+                                <input type="text" name="assunto" required class="h-12 w-full rounded-lg border border-gray-700 bg-surface-dark px-4 text-white placeholder:text-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Como podemos ajudar?"/>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="text-gray-300 text-sm font-medium">Mensagem</label>
+                                <textarea name="mensagem" required class="h-32 w-full resize-none rounded-lg border border-gray-700 bg-surface-dark p-4 text-white placeholder:text-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Descreva sua necessidade..."></textarea>
+                            </div>
+                            <button type="submit" id="btnEnviar" class="mt-2 h-12 w-full cursor-pointer rounded-lg bg-primary text-white text-base font-bold hover:bg-blue-600 transition-colors flex items-center justify-center gap-2">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="flex flex-col gap-8">
+                        <div class="h-[240px] w-full rounded-xl bg-gray-800 overflow-hidden relative shadow-lg border border-gray-700">
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                frameborder="0" 
+                                scrolling="no" 
+                                marginheight="0" 
+                                marginwidth="0" 
+                                style="filter: grayscale(100%) invert(90%);"
+                                title="Mapa da R2 Gestão Pública"
+                                src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Rua%20Urquizia%20Leal,%20602,%20Sala%2010,%20Salgado%20Filho,%20Aracaju+(R2%20Gest%C3%A3o%20P%C3%BAblica)&t=&z=15&ie=UTF8&iwloc=B&output=embed">
+                            </iframe>
+                        </div>
+
+                        <div class="flex flex-col gap-6">
+                            <div class="flex items-start gap-4">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-dark text-primary border border-gray-700">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="text-white text-base font-bold">Endereço</h3>
+                                    <p class="text-gray-400 text-sm">Rua Urquizia Leal, 602, Sala 10<br/>Salgado Filho, Aracaju - SE</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-dark text-primary border border-gray-700">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="text-white text-base font-bold">Telefone / WhatsApp</h3>
+                                    <p class="text-gray-400 text-sm">(79) 99922-1220</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-dark text-primary border border-gray-700">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="text-white text-base font-bold">E-mail</h3>
+                                    <p class="text-gray-400 text-sm">atendimento@r2gestaopublica.com.br</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-dark text-primary border border-gray-700">
+                                    <span class="material-symbols-outlined">public</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="text-white text-base font-bold">Redes Sociais</h3>
+                                    <p class="text-gray-400 text-sm">@r2gestaopublica</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-[#020617] text-white py-12 border-t border-gray-800">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                <div class="flex flex-col md:flex-row justify-between gap-10 mb-10">
+                    <div class="flex flex-col gap-4 max-w-[300px]">
+                        <div class="flex items-center gap-2 text-white">
+                            <img src="logoR2.png" alt="R2 Logo" class="h-8 w-auto">
+                            <h2 class="text-xl font-bold">R2 Gestão Pública</h2>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Compromisso com a <strong>excelência</strong> na gestão pública e com a construção de administrações mais fortes.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-12">
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500">Menu</h3>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#about">Quem Somos</a>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#services">Serviços</a>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#clients">Clientes</a>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#team">Equipe</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500">Serviços</h3>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#">Planejamento</a>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#">Auditoria</a>
+                            <a class="text-gray-300 hover:text-primary transition-colors text-sm" href="#">eSocial</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-center border-t border-gray-800 pt-8 gap-4">
+                    <p class="text-gray-500 text-sm">© 2026 R2 Gestão Pública. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('formContato').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+
+        const btn = document.getElementById('btnEnviar');
+        const textoOriginal = btn.innerHTML;
+        
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">progress_activity</span> Enviando...';
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+
+        fetch("https://formsubmit.co/ajax/atendimento@r2gestaopublica.com.br", {
+            method: "POST",
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            Swal.fire({
+                title: 'Mensagem Enviada!',
+                text: 'Agradecemos o contato. Nossa equipe retornará em breve.',
+                icon: 'success',
+                background: '#1e293b',
+                color: '#fff',
+                confirmButtonColor: '#004aad'
+            });
+            document.getElementById('formContato').reset();
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            Swal.fire({
+                title: 'Erro ao Enviar',
+                text: 'Houve um problema. Tente novamente ou use o WhatsApp.',
+                icon: 'error',
+                background: '#1e293b',
+                color: '#fff',
+                confirmButtonColor: '#ef4444'
+            });
+        })
+        .finally(() => {
+            btn.innerHTML = textoOriginal;
+            btn.disabled = false;
+            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        });
+    });
+</script>
+
+</body>
+</html>

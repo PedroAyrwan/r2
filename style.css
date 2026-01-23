@@ -1,0 +1,155 @@
+/* ARQUIVO: style.css */
+
+/* 1. Definição de Variáveis */
+:root {
+    /* --- Azul Institucional da R2 --- */
+    --primary: #004aad;          
+    --primary-hover: #003380;    
+    
+    /* Cores de Fundo (Dark Mode) */
+    --bg-dark: #0f172a;          /* Azul escuro profundo (Slate-900) */
+    --surface-dark: #1e293b;     /* Slate-800 */
+    --surface-darker: #020617;   /* Slate-950 */
+    
+    /* Textos */
+    --text-light: #f1f5f9;       
+    --text-muted: #94a3b8;       
+    --border-color: #1e293b;     
+}
+
+/* 2. Configurações Globais */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Manrope', "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* 3. Personalização da Barra de Rolagem */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 5px;
+    border: 2px solid var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary);
+}
+
+/* 4. Seleção de Texto */
+::selection {
+    background-color: rgba(0, 74, 173, 0.4); /* Azul R2 Transparente */
+    color: white;
+}
+
+/* 5. Ajustes de Formulários */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: white;
+    -webkit-box-shadow: 0 0 0px 1000px #1e293b inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* 6. Efeitos Extras */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 7. Menu Glassmorphism */
+nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* --- CORREÇÕES ESPECÍFICAS --- */
+
+/* 8. Correção do Logo */
+.nav-logo {
+    height: 32px;       /* Altura fixa para não distorcer o menu */
+    width: auto;        /* Largura automática */
+    object-fit: contain;
+    display: block;
+}
+
+/* 9. Correção da Imagem de Fundo (Hero Section) */
+.hero-section {
+    /* Gradiente escuro para garantir leitura do texto + Imagem de Fundo */
+    background-image: 
+        linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 100%), 
+        url('fundo.jpeg'); 
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    width: 100%;
+    min-height: 560px;
+}
+
+/* 10. SOLUÇÃO DEFINITIVA PARA SERRILHADO (ANTIALIASING) */
+.circle-mask-fix {
+    /* Define o formato redondo */
+    border-radius: 50%;
+    
+    /* TRUQUE: Usa box-shadow em vez de border para suavizar a borda azul */
+    box-shadow: 0 0 0 4px var(--primary);
+    
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    
+    /* Força renderização via GPU */
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform;
+    
+    /* Máscara de segurança para Webkit (Chrome/Safari) */
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+/* Garante que a imagem dentro obedeça ao corte e cubra falhas */
+.circle-mask-fix img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    
+    /* Aumenta levemente a imagem (1%) para cobrir pixels transparentes na borda */
+    transform: scale(1.01);
+}
+
+/* 11. Configuração de Ícones (Material Symbols) */
+.material-symbols-outlined { 
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+}
