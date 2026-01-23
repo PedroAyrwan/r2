@@ -114,39 +114,56 @@ nav {
     min-height: 560px;
 }
 
-/* 10. SOLUÇÃO DEFINITIVA PARA SERRILHADO (ANTIALIASING) */
+/* 10. SOLUÇÃO NUCLEAR PARA SERRILHADO (Camada Sobreposta) */
 .circle-mask-fix {
-    /* Define o formato redondo */
+    /* Define o formato */
     border-radius: 50%;
     
-    /* TRUQUE: Usa box-shadow em vez de border para suavizar a borda azul */
-    box-shadow: 0 0 0 4px var(--primary);
-    
-    overflow: hidden;
+    /* Removemos bordas e sombras do container para evitar conflito */
+    background: transparent;
+    box-shadow: none; 
+    border: none;
+
+    /* Configurações de posicionamento */
     position: relative;
     z-index: 1;
+    overflow: hidden; /* Corta a imagem */
     
-    /* Força renderização via GPU */
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    will-change: transform;
-    
-    /* Máscara de segurança para Webkit (Chrome/Safari) */
+    /* Força renderização em alta qualidade via GPU */
+    transform: translateZ(0);
     -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
-/* Garante que a imagem dentro obedeça ao corte e cubra falhas */
+/* A IMAGEM */
 .circle-mask-fix img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    
+    /* Aumenta a imagem levemente (2%) para garantir que ela entre DEBAIXO da borda */
+    transform: scale(1.02); 
+    
+    /* Removemos o border-radius daqui para deixar o pai controlar */
+    border-radius: 0; 
+}
+
+/* A BORDA MÁGICA (Desenhada POR CIMA da imagem usando ::after) */
+/* Isso cobre o serrilhado visualmente */
+.circle-mask-fix::after {
+    content: "";
+    position: absolute;
+    inset: 0; /* Ocupa todo o espaço (top, right, bottom, left: 0) */
     border-radius: 50%;
     
-    /* Aumenta levemente a imagem (1%) para cobrir pixels transparentes na borda */
-    transform: scale(1.01);
+    /* Aqui definimos a borda. Como ela está POR CIMA, ela esconde o corte da imagem */
+    border: 4px solid var(--primary); 
+    
+    /* Uma sombra interna sutil ajuda a suavizar ainda mais o contato com a foto */
+    box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.1);
+    
+    pointer-events: none; /* Permite clicar através da borda se necessário */
+    z-index: 2; /* Garante que fique acima da imagem */
 }
 
 /* 11. Configuração de Ícones (Material Symbols) */
